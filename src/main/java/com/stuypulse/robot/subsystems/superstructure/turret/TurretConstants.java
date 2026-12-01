@@ -1,21 +1,21 @@
-/************************ PROJECT TRIBECBOT *************************/
-/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
-/* Use of this source code is governed by an MIT-style license */
-/* that can be found in the repository LICENSE file.           */
-/***************************************************************/
+/************************ PROJECT ZIXI ************************/
+/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved.*/
+/* This work is licensed under the terms of the MIT license.  */
+/**************************************************************/
 package com.stuypulse.robot.subsystems.superstructure.turret;
 
 import static org.wpilib.units.Units.*;
+
+import com.stuypulse.robot.util.talonfx.CANCoderConfig;
+import com.stuypulse.robot.util.talonfx.TalonFXConfig;
+
+import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.units.measure.*;
 
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.SensorDirectionValue;
 import com.ctre.phoenix6.signals.StaticFeedforwardSignValue;
-import com.stuypulse.robot.util.talonfx.CANCoderConfig;
-import com.stuypulse.robot.util.talonfx.TalonFXConfig;
-
-import org.wpilib.math.geometry.Translation2d;
 
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
@@ -34,8 +34,7 @@ public interface TurretConstants {
                         "/Tuning/Superstructure/Turret/SOTM Tolerance (Close)", 10.0);
 
         LoggedNetworkNumber SOTM_TOLERANCE_FAR =
-                new LoggedNetworkNumber(
-                        "/Tuning/Superstructure/Turret/SOTM Tolerance (Far)", 6.0);
+                new LoggedNetworkNumber("/Tuning/Superstructure/Turret/SOTM Tolerance (Far)", 6.0);
 
         Angle FOTM_TOLERANCE = Degrees.of(10.0);
 
@@ -52,10 +51,7 @@ public interface TurretConstants {
         Angle GAIN_SWITCHING_THRESHOLD_START = Degrees.of(30.0);
         Angle GAIN_SWITCHING_THRESHOLD_END = Degrees.of(3.0);
 
-        Translation2d TURRET_OFFSET =
-                new Translation2d(
-                        Inches.of(-4.0),
-                        Inches.of(8.0));
+        Translation2d TURRET_OFFSET = new Translation2d(Inches.of(-4.0), Inches.of(8.0));
 
         Distance TURRET_HEIGHT = Inches.of(0.0);
 
@@ -162,8 +158,9 @@ public interface TurretConstants {
                                 TurretSoftwareLimits.FORWARD_MAX_ROTATIONS,
                                 TurretSoftwareLimits.BACKWARDS_MAX_ROTATIONS);
     }
+
     public interface TurretEncoderConfigs {
-            CANCoderConfig encoder17tConfig =
+        CANCoderConfig encoder17tConfig =
                 new CANCoderConfig()
                         .withSensorDirection(SensorDirectionValue.CounterClockwise_Positive)
                         .withMagnetOffset(TurretEncoder17t.OFFSET.in(Rotations))

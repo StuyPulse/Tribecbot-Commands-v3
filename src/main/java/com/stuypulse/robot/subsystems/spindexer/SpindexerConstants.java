@@ -1,17 +1,17 @@
-/************************ PROJECT TRIBECBOT *************************/
-/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
-/* Use of this source code is governed by an MIT-style license */
-/* that can be found in the repository LICENSE file.           */
-/***************************************************************/
+/************************ PROJECT ZIXI ************************/
+/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved.*/
+/* This work is licensed under the terms of the MIT license.  */
+/**************************************************************/
 package com.stuypulse.robot.subsystems.spindexer;
 
 import static org.wpilib.units.Units.*;
+
+import com.stuypulse.robot.util.talonfx.TalonFXConfig;
+
 import org.wpilib.units.measure.*;
 
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-
-import com.stuypulse.robot.util.talonfx.TalonFXConfig;
 
 public interface SpindexerConstants {
     public interface SpindexerSettings {

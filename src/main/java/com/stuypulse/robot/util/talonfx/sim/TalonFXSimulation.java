@@ -1,20 +1,18 @@
-/************************ PROJECT TRIBECBOT *************************/
-/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
-/* Use of this source code is governed by an MIT-style license */
-/* that can be found in the repository LICENSE file.           */
-/***************************************************************/
+/************************ PROJECT ZIXI ************************/
+/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved.*/
+/* This work is licensed under the terms of the MIT license.  */
+/**************************************************************/
 package com.stuypulse.robot.util.talonfx.sim;
 
-import org.wpilib.units.measure.*;
+import com.stuypulse.robot.util.talonfx.TalonFXConfig;
 
 import org.wpilib.system.RobotController;
+import org.wpilib.units.measure.*;
 
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.configs.MotorOutputConfigs;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.sim.TalonFXSimState;
-
-import com.stuypulse.robot.util.talonfx.TalonFXConfig;
 
 /**
  *
@@ -27,63 +25,64 @@ import com.stuypulse.robot.util.talonfx.TalonFXConfig;
  * of WPILib linear sims.
  */
 public class TalonFXSimulation extends TalonFX {
-  private final SystemSim<?> simMotor;
-  private double gearRatio;
+    private final SystemSim<?> simMotor;
+    private double gearRatio;
 
-  /**
-   * Creates a new TalonFXSimulation instance.
-   *
-   * @param port The port of the motor controller (TalonFX).
-   * @param gearRatio The gear ratio of the motor.
-   * @param adapter The simulation adapter for the motor.
-   */
-  public TalonFXSimulation(int port, double gearRatio, SystemSim<?> adapter) {
-    super(port, new CANBus("simulation"));
-    this.gearRatio = gearRatio;
-    this.simMotor = adapter;
-  }
+    /**
+     * Creates a new TalonFXSimulation instance.
+     *
+     * @param port The port of the motor controller (TalonFX).
+     * @param gearRatio The gear ratio of the motor.
+     * @param adapter The simulation adapter for the motor.
+     */
+    public TalonFXSimulation(int port, double gearRatio, SystemSim<?> adapter) {
+        super(port, new CANBus("simulation"));
+        this.gearRatio = gearRatio;
+        this.simMotor = adapter;
+    }
 
-  /**
-   * Configures the motor with the given configuration.
-   *
-   * @param config The configuration to apply to the motor.
-   */
-  public void configure(TalonFXConfig config) {
-    config.configure(this);
-  }
+    /**
+     * Configures the motor with the given configuration.
+     *
+     * @param config The configuration to apply to the motor.
+     */
+    public void configure(TalonFXConfig config) {
+        config.configure(this);
+    }
 
-  /**
-   * Call once AFTER configuring the motors to link the orientation of this motor to a reference
-   * motor. This ensures that the gear ratio is correctly oriented for the simulation.
-   *
-   * @param reference The reference motor to compensate for orientation. This should be the "leader"
-   *     motor usually.
-   */
-  public void linkToReference(TalonFXSimulation reference) {
-    final MotorOutputConfigs thisConfigs = new MotorOutputConfigs();
-    this.getConfigurator().refresh(thisConfigs);
+    /**
+     * Call once AFTER configuring the motors to link the orientation of this motor to a reference
+     * motor. This ensures that the gear ratio is correctly oriented for the simulation.
+     *
+     * @param reference The reference motor to compensate for orientation. This should be the
+     *     "leader" motor usually.
+     */
+    public void linkToReference(TalonFXSimulation reference) {
+        final MotorOutputConfigs thisConfigs = new MotorOutputConfigs();
+        this.getConfigurator().refresh(thisConfigs);
 
-    final MotorOutputConfigs referenceConfigs = new MotorOutputConfigs();
-    reference.getConfigurator().refresh(referenceConfigs);
+        final MotorOutputConfigs referenceConfigs = new MotorOutputConfigs();
+        reference.getConfigurator().refresh(referenceConfigs);
 
-    final boolean isSameOrientation = thisConfigs.Inverted == referenceConfigs.Inverted;
-    this.gearRatio = Math.abs(this.gearRatio) * (isSameOrientation ? 1 : -1);
-  }
+        final boolean isSameOrientation = thisConfigs.Inverted == referenceConfigs.Inverted;
+        this.gearRatio = Math.abs(this.gearRatio) * (isSameOrientation ? 1 : -1);
+    }
 
-  /**
-   * Refeshes the simulation state of the motor. This should be called only AFTER updating the
-   * corresponding SystemSim.
-   */
-  public void refresh() {
-    final TalonFXSimState simState = this.getSimState();
+    /**
+     * Refeshes the simulation state of the motor. This should be called only AFTER updating the
+     * corresponding SystemSim.
+     */
+    public void refresh() {
+        final TalonFXSimState simState = this.getSimState();
 
-    this.simMotor.setInputVoltage(simState.getMotorVoltageMeasure().times(Math.signum(gearRatio)));
+        this.simMotor.setInputVoltage(
+                simState.getMotorVoltageMeasure().times(Math.signum(gearRatio)));
 
-    Angle rotorPosition = simMotor.getMechanismPosition().times(this.gearRatio);
-    AngularVelocity rotorVelocity = this.simMotor.getMechanismVelocity().times(this.gearRatio);
+        Angle rotorPosition = simMotor.getMechanismPosition().times(this.gearRatio);
+        AngularVelocity rotorVelocity = this.simMotor.getMechanismVelocity().times(this.gearRatio);
 
-    simState.setRawRotorPosition(rotorPosition);
-    simState.setRotorVelocity(rotorVelocity);
-    simState.setSupplyVoltage(RobotController.getBatteryVoltage());
-  }
+        simState.setRawRotorPosition(rotorPosition);
+        simState.setRotorVelocity(rotorVelocity);
+        simState.setSupplyVoltage(RobotController.getBatteryVoltage());
+    }
 }

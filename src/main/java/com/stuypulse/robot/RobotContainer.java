@@ -1,73 +1,68 @@
-/************************ PROJECT TRIBECBOT *************************/
-/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
-/* Use of this source code is governed by an MIT-style license */
-/* that can be found in the repository LICENSE file.           */
-/***************************************************************/
+/************************ PROJECT ZIXI ************************/
+/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved.*/
+/* This work is licensed under the terms of the MIT license.  */
+/**************************************************************/
 package com.stuypulse.robot;
 
+import com.stuypulse.robot.commands.auton.AutonomousRoutines;
 import com.stuypulse.robot.constants.DriverConstants.*;
 
 import org.wpilib.command3.Command;
 import org.wpilib.command3.button.CommandNiDsXboxController;
-import org.wpilib.smartdashboard.SendableChooser;
-import org.wpilib.smartdashboard.SmartDashboard;
-
-import com.stuypulse.robot.commands.auton.AutonomousRoutines;
-
-import dev.doglog.DogLog;
-import dev.doglog.DogLogOptions;
+import org.wpilib.telemetry.Telemetry;
+import org.wpilib.tunable.Selectable;
 
 public class RobotContainer {
 
-  // Gamepads
-  public static final CommandNiDsXboxController driver =
-      new CommandNiDsXboxController(DriverSettings.INDEX);
+    // Gamepads
+    public static final CommandNiDsXboxController driver =
+            new CommandNiDsXboxController(DriverSettings.INDEX);
 
-  // Subsystem
+    // Subsystem
 
-  // Autons
-  private static SendableChooser<Command> autonChooser = new SendableChooser<>();
+    // Autons
+    private static Selectable<Command> autonChooser = new Selectable<>();
 
-  // Robot container
+    // Robot container
 
-  public RobotContainer() {
-    configureDefaultCommands();
-    configureButtonBindings();
-    configureAutons();
-  }
+    public RobotContainer() {
+        configureDefaultCommands();
+        configureButtonBindings();
+        configureAutons();
+    }
 
-  /***************/
-  /*** LOGGING ***/
-  /***************/
+    /***************/
+    /*** LOGGING ***/
+    /***************/
 
-  /****************/
-  /*** DEFAULTS ***/
-  /****************/
+    /****************/
+    /*** DEFAULTS ***/
+    /****************/
 
-  private void configureDefaultCommands() {}
+    private void configureDefaultCommands() {}
 
-  /***************/
-  /*** BUTTONS ***/
-  /***************/
+    /***************/
+    /*** BUTTONS ***/
+    /***************/
 
-  private void configureButtonBindings() {}
+    private void configureButtonBindings() {}
 
-  /**************/
-  /*** AUTONS ***/
-  /**************/
+    /**************/
+    /*** AUTONS ***/
+    /**************/
 
-  public void configureAutons() {
-    autonChooser.setDefaultOption("Do Nothing", AutonomousRoutines.doNothingAuton());
+    public void configureAutons() {
+        autonChooser.addDefault("Do Nothing", AutonomousRoutines.doNothingAuton());
 
-    SmartDashboard.putData("Autonomous", autonChooser);
-  }
+        Telemetry.log("Autonomous", autonChooser);
+    }
 
-  /**
-   * Use this to pass the autonomous command to the main {@link Robot} class.
-   *
-   * @return The command to run in autonomous
-   */
-  public Command getAutonomousCommand() {
-    return autonChooser.getSelected();
-  }
+    /**
+     * Use this to pass the autonomous command to the main {@link Robot} class.
+     *
+     * @return The command to run in autonomous
+     */
+    public Command getAutonomousCommand() {
+        return autonChooser.getSelected();
+    }
 }
