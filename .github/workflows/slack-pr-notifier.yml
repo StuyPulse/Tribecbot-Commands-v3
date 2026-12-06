@@ -9,4 +9,4 @@ jobs:
   call-slack-workflow:
     uses: StuyPulse/.github/.github/workflows/slack-pr-notifier.yml@main
     secrets:
-      slack-webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
